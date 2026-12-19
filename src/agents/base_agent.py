@@ -15,7 +15,6 @@ client = OpenAI(
     api_key=settings.OPENROUTER_API_KEY,
 )
 
-
 class Agent:
     def __init__(self, name: str, system_prompt: str) -> None:
         self.name = name
@@ -26,10 +25,10 @@ class Agent:
             {"role": "system", "content": self.system_prompt}
         ]
 
-    def save(self, file_path: str, response_text: str) -> None:
+    def _save(self, file_path: str, response_text: str) -> None:
         with open(file_path, "w", encoding="utf-8") as file:
             file.write(response_text)
-        print("Research successfully saved.")
+        print("Report successfully saved.")
 
     def run(self, task: str, file_path: str) -> str:
         print(f"{self.name} is running...")
@@ -41,7 +40,7 @@ class Agent:
 
             # On the final iteration, omit tools to force a final synthesized report
             response = client.chat.completions.create(
-                model="baidu/ernie-5.5-flash-preview:free",
+                model=settings.MODEL,
                 messages=self.messages,
                 tools=self.tools,
                 extra_body={"reasoning": {"enabled": True}},
@@ -106,7 +105,7 @@ class Agent:
                 self.messages.append({"role": "assistant", "content": final_text})
 
                 if final_text:
-                    self.save(file_path, final_text)
+                    self._save(file_path, final_text)
 
                 return final_text
 

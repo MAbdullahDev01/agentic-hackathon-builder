@@ -2,6 +2,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     OPENROUTER_API_KEY: str = ""
+    MODEL: str = "nvidia/nemotron-3-ultra-550b-a55b:free"
     TAVILY_API_KEY: str = ""
     MAX_ITERATIONS: int = 10
     MAX_OUTPUT_TOKENS: int = 32768
